@@ -9,15 +9,15 @@ $('[data-abrir]').addEventListener('click', () => menu.showModal());
 $('[data-fechar]').addEventListener('click', () => menu.close());
 menu.addEventListener('click', (e) => e.target.closest('a') && menu.close());
 
-// Barra branca depois do primeiro quadro; some descendo, volta subindo
+// Barra branca assim que a página anda; some descendo, volta subindo
 const topo = $('[data-topo]'), barra = $('[data-barra]');
 ScrollTrigger.create({
   start: 0, end: 'max',
   onUpdate: (s) => {
-    const y = s.scroll(), passou = y > innerHeight * 0.6;
-    topo.classList.toggle('solto', passou);
-    topo.classList.toggle('some', passou && s.direction > 0);
-    barra.classList.toggle('on', passou);
+    const y = s.scroll(), saiu = y > 40;
+    topo.classList.toggle('solto', saiu);
+    topo.classList.toggle('some', saiu && s.direction > 0);
+    barra.classList.toggle('on', y > innerHeight * 0.6);
   },
 });
 

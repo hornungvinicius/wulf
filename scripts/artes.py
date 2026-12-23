@@ -19,8 +19,8 @@ with sync_playwright() as pw:
     for t,g in M.items():
         x,y,w,h=map(float,g["v"].split()); alt=420 if t in("Sempre","joga!") else 170; cor=PETRO if t in("Sempre","joga!") else TEAL; e=6*h/alt
         tira(f'<svg viewBox="{x-e} {y-e} {w+2*e} {h+2*e}" preserveAspectRatio="none"><path fill="{cor}" d="{g["d"]}"/></svg>',slug(t),round(alt*w/h)+12,alt+12)
-    for i,w,h,d in re.findall(r"\['([gp])', (\d+), (\d+), '([^']+)'\]",pag):
-        w,h=int(w),int(h); k=2 if i=="g" else 3
+    for i,w,h,d in re.findall(r"\['([dgp])', (\d+), (\d+), '([^']+)'\]",pag):
+        w,h=int(w),int(h); k=3 if i=="p" else 2
         tira(f'<svg viewBox="0 0 {w} {h}"><path d="{d}" fill="none" stroke="{SOL}" stroke-width="50"/></svg>',"trilho-"+i,w*k,h*k)
     d=re.search(r'data-linha d="([^"]+)"',pag).group(1)
     tira(f'<svg viewBox="0 0 1440 900"><path d="{d}" fill="none" stroke="{AMBAR}" stroke-width="46"/></svg>',"linha",2160,1350)

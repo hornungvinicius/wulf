@@ -43,7 +43,7 @@ const dataBR = (d) => new Date(d + 'T12:00').toLocaleDateString('pt-BR', { day: 
       </div>
       <button class="bola" type="button" data-bola aria-label="Jogar a bolinha"><img src="/img/bola.webp" alt="" width="300" height="331" draggable="false" /><Manuscrita p="joga!" class="bola-t" /></button>
     </div>
-    {[['g', 1440, 170, 'M-80 118 C 150 178, 400 66, 720 92 S 1230 150, 1540 44'], ['p', 620, 150, 'M-40 96 C 100 140, 220 40, 340 58 S 540 120, 680 34']].map(([k, w, h, d]) => (
+    {[['d', 1440, 640, 'M-80 552 C 130 580, 330 556, 500 506 S 760 440, 920 390 S 1200 130, 1540 122'], ['g', 1440, 170, 'M-80 118 C 150 178, 400 66, 720 92 S 1230 150, 1540 44'], ['p', 620, 150, 'M-40 96 C 100 140, 220 40, 340 58 S 540 120, 680 34']].map(([k, w, h, d]) => (
       <div class={`fita fita-${k}`} aria-hidden="true" data-fita>
         <img src={`/img/letra/trilho-${k}.webp`} alt="" width={w} height={h} />
         <svg viewBox={`0 0 ${w} ${h}`}><path id={`trilho-${k}`} d={d} fill="none" /><text dy="11"><textPath href={`#trilho-${k}`} startOffset="0">{faixa.repeat(12)}</textPath></text></svg>

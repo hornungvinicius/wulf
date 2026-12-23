@@ -73,23 +73,24 @@ span.foto img { width: clamp(44px, 26%, 84px); opacity: .55; }
 .menu-pe { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; font-weight: 700; }
 @keyframes abre { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 
-/* hero: --lt topo e --lh altura da palavra; --cx eixo da palavra e --dx onde o "e" acaba: a dupla nunca passa dali, senão "aberto" lê "aborto" */
+/* hero: --lt topo e --lh altura da palavra; --cx eixo da palavra, --px eixo da dupla. A dupla para logo abaixo do traço do "e" (.68 da altura): mais alta que isso, "aberto" lê "aborto" */
 .hero { position: relative; z-index: 2; padding: var(--borda) var(--borda) 0; }
-.palco { --lh: min(20cqw, 42cqh); --lt: max(104px, 13cqh); --cx: 47.5cqw; --dx: calc(var(--cx) + var(--lh) * .3); --fr: 5.4cqw; --dh: min(68cqh, 100cqh - var(--lt) - var(--lh) * .55, (100cqw - var(--dx) - var(--fr)) / 1.059); container-type: size; position: relative; height: calc(100dvh - var(--borda) - clamp(28px, 5dvh, 56px)); min-height: 340px; max-height: 1400px; overflow: hidden; border-radius: var(--quadro); background: var(--menta); color: var(--petro); isolation: isolate; transform-origin: 50% 0; }
+.palco { --lh: min(22.6cqw, 40cqh); --lt: max(96px, 14.5cqh); --cx: 50cqw; --px: 52cqw; --dh: calc(100cqh - var(--lt) - var(--lh) * .68); --bw: clamp(54px, 5.4vw, 92px); container-type: size; position: relative; height: calc(100dvh - var(--borda) - clamp(28px, 5dvh, 56px)); min-height: 340px; max-height: 1400px; overflow: hidden; border-radius: var(--quadro); background: var(--menta); color: var(--petro); isolation: isolate; transform-origin: 50% 0; }
 .mancha { position: absolute; right: -14cqw; top: -34cqw; width: 74cqw; aspect-ratio: 1; border-radius: 50%; background: var(--salvia); opacity: .5; }
 .lema { position: absolute; left: var(--cx); top: var(--lt); height: var(--lh); translate: -50% 0; transform-origin: 50% 40%; }
 .lema-g { height: 100%; width: auto; max-width: none; }
 .lema-m { position: absolute; z-index: 1; left: -1.5%; top: -11%; height: 43%; width: auto; max-width: none; rotate: -5deg; }
-.dupla { position: absolute; z-index: 1; left: var(--dx); bottom: -1px; height: var(--dh); aspect-ratio: 1200 / 1133; transform-origin: 50% 100%; pointer-events: none; }
+.dupla { position: absolute; z-index: 1; left: var(--px); translate: -50% 0; bottom: -1px; height: var(--dh); aspect-ratio: 1200 / 1133; transform-origin: 50% 100%; pointer-events: none; }
 .dupla img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; } .dupla img.on { opacity: 1; }
 .hero-b { position: absolute; z-index: 2; left: clamp(20px, 3vw, 48px); bottom: clamp(56px, 7.4cqh, 84px); display: grid; justify-items: start; gap: 20px; font-size: clamp(1rem, 1.35vw, 1.3rem); line-height: 1.35; }
 .hero-b strong { display: block; white-space: nowrap; text-wrap: balance; } .hero-b small { font-size: .74rem; font-weight: 500; line-height: 1.3; white-space: nowrap; margin-top: -6px; }
-.bola { position: absolute; z-index: 3; left: min(var(--dx) + var(--dh) * 1.04, 100cqw - clamp(54px, 5vw, 84px) - 2cqw); bottom: clamp(46px, 6cqh, 72px); width: clamp(54px, 5vw, 84px); padding: 0; touch-action: none; cursor: grab; } .bola:active { cursor: grabbing; }
+.bola { position: absolute; z-index: 3; left: clamp(var(--px) + var(--dh) * .54, 88cqw - var(--bw), 98cqw - var(--bw)); bottom: clamp(40px, 6cqh, 72px); width: var(--bw); padding: 0; touch-action: none; cursor: grab; } .bola:active { cursor: grabbing; }
 .bola > img:first-child { width: 100%; filter: drop-shadow(0 10px 10px #0a3a3b4d); }
 .bola-t { position: absolute; right: 12%; bottom: 104%; height: 52%; width: auto; max-width: none; rotate: -8deg; transition: opacity .3s; } .bola.jogada .bola-t { opacity: 0; }
 /* camada própria: o texto que corre na faixa não repinta o hero */
 .fita { position: absolute; z-index: 4; left: 0; width: 100%; pointer-events: none; will-change: transform; } .fita img { width: 100%; } .fita svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.fita-g { bottom: -6.6vw; } .fita-p { display: none; }
+.fita-d { bottom: min(-7vw, 55dvh - 36vw); } .fita-g { bottom: -6.6vw; } .fita-g, .fita-p { display: none; }
+@media (min-aspect-ratio: 5/2), (max-width: 1180px), (max-height: 500px) and (orientation: landscape) { .fita-d { display: none; } .fita-g { display: block; } }
 .fita text { font-weight: 900; font-size: 31px; fill: var(--petro); letter-spacing: -.01em; white-space: pre; }
 
 /* dia: meia-lua com a dupla dormindo e as quatro horas em volta */
@@ -236,18 +237,18 @@ span.foto img { width: clamp(44px, 26%, 84px); opacity: .55; }
   .pe-g { grid-template-columns: 1fr 1fr; } .pe address { grid-column: 1 / -1; order: 1; } .pe nav { order: 2; } .pe-s { justify-self: end; }
   .ano { grid-template-columns: repeat(6, 1fr); row-gap: 28px; } .lista a { grid-template-columns: minmax(0, 1fr) auto; } .lista h2 { font-size: clamp(1.75rem, 7.4vw, 3.6rem); } .lista p { grid-column: 1; } .lista .bt-c { grid-area: 1 / 2 / 3; }
 }
-@media (min-width: 761px) and (max-width: 1180px) { .palco { --fr: 1cqw; } .bola-t { display: none; } }
+@media (min-width: 761px) and (max-width: 1180px) { .palco { --px: 66cqw; } .bola-t { display: none; } }
 @media (max-width: 1180px) and (max-height: 640px) and (orientation: landscape), (max-width: 340px) { .bola { display: none; } }
 @media (max-width: 760px), (max-width: 1000px) and (orientation: portrait) {
-  .palco { --lh: min(21.6cqw, 17cqh); --lt: calc(84px + var(--lh) * .5); --pe: 184px; --cx: 50cqw; --dw: min(94cqw, (100cqh - var(--lt) - var(--lh) - var(--pe)) * 1.05); height: calc(100svh - var(--borda) - 34px); max-height: 1240px; }
-  .palco::after { content: ''; position: absolute; z-index: 1; inset: auto 0 0; height: calc(var(--pe) + 1px); background: var(--creme); }
-  .lema-m { top: -52%; height: 58%; left: 1%; }
-  .dupla { left: 50%; translate: -50% 0; height: auto; width: var(--dw); bottom: var(--pe); }
+  .hero { --pe: 172px; }
+  .palco { --lh: min(22.4cqw, 17cqh); --px: 50cqw; --dw: min(96cqw, (100cqh - 88px - var(--lh) * 1.4 - var(--pe)) * 1.059); --lt: calc(100cqh - var(--pe) - var(--dw) / 1.059 - var(--lh) * .8); height: calc(100svh - var(--borda) - 34px); max-height: 1240px; }
+  .lema-m { top: -58%; height: 66%; left: 1%; }
+  .dupla { height: auto; width: var(--dw); bottom: calc(var(--pe) - 14px); mask-image: linear-gradient(#000 66%, #0000 97%); }
   .hero-b { left: 18px; right: 18px; bottom: 16px; gap: 12px; font-size: 1rem; } .hero-b p { font-size: clamp(.92rem, 4.1vw, 1.1rem); } .hero-b strong { white-space: normal; } .hero-b small { font-size: clamp(.62rem, 2.75vw, .74rem); margin: 0; }
-  .bola { left: auto; right: 5%; bottom: calc(var(--pe) + var(--dw) * .7); width: 50px; }
-  .fita-g { display: none; } .fita-p { display: block; bottom: calc(var(--pe) + 34px - 12.6vw); }
+  .bola { left: auto; right: 5%; bottom: calc(var(--pe) + var(--dw) * .66); width: 50px; }
+  .fita:not(.fita-p) { display: none; } .fita-p { display: block; bottom: calc(var(--pe) + 8px); }
 }
-@media (max-width: 760px) and (max-height: 720px) { .palco { --lt: calc(70px + var(--lh) * .5); --pe: 176px; } }
+@media (max-width: 760px) and (max-height: 720px) { .hero { --pe: 164px; } .bola { width: 42px; } }
 @media (max-width: 700px) {
   .carta { grid-template-columns: 1fr; min-height: 0; top: calc(var(--borda) + 4px); gap: 10px; } .carta .bt { margin-top: 1.4em; } .carta .foto { height: auto; aspect-ratio: 16 / 9; min-height: 0; order: -1; } .carta ul { margin-top: .4em; }
 }
@@ -267,5 +268,5 @@ span.foto img { width: clamp(44px, 26%, 84px); opacity: .55; }
 }
 @media (max-width: 960px) and (max-height: 800px) { .carta { position: relative; top: auto; } }
 @media (min-width: 1101px) and (max-height: 780px) { .dia-p { --R: min(29vw, 55dvh); padding-top: 84px; } .dia .t1 { font-size: min(4.4vw, 8.4dvh); } .dia .t1 br { display: none; } }
-@media (max-height: 500px) and (orientation: landscape) { .palco { --lt: 84px; --lh: 34cqh; --cx: 61cqw; }  .hero-b { gap: 10px; font-size: .92rem; bottom: 18px; } }
+@media (max-height: 500px) and (orientation: landscape) { .palco { --lt: 84px; --lh: 34cqh; --cx: 61cqw; --px: 66cqw; }  .hero-b { gap: 10px; font-size: .92rem; bottom: 18px; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
