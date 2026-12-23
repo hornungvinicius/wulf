@@ -1,14 +1,50 @@
 ---
 import Base from '../layouts/Base.astro';
-import { email, tel } from '../data/site.js';
+import { email, tel, telHref, empresa, gtm } from '../data/site.js';
 ---
-<!-- RASCUNHO: a Wulf precisa validar este texto antes de publicar -->
-<Base titulo="Política de privacidade | Wulf Hospital Veterinário" desc="Como o Wulf Hospital Veterinário trata os dados enviados por este site.">
+<Base titulo="Política de privacidade | Wulf Hospital Veterinário" desc="Quais dados o site do Wulf Hospital Veterinário usa, para quê, com quem compartilha e como pedir acesso ou exclusão.">
   <section class="capa so c-petro"><div><h1>Política de privacidade</h1></div></section>
   <section class="sec miolo"><div class="prosa" style="margin-inline:auto">
-    <h2>Que dados este site usa</h2><p>Os formulários de contato e de estágio abrem o WhatsApp com a mensagem que você escreveu. O site não guarda essas informações. Elas chegam ao hospital quando você envia a mensagem.</p>
-    <h2>Para que servem</h2><p>Nome, telefone e mensagem são usados para responder ao seu contato, organizar o atendimento ou avaliar um pedido de estágio.</p>
-    <h2>Serviços de terceiros</h2><p>WhatsApp, Instagram, Google Maps e o portal Meus Pets têm políticas próprias. Ao abrir um desses links, valem as regras de cada serviço.</p>
-    <h2>Seus direitos</h2><p>Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode pedir acesso, correção ou exclusão dos seus dados. Escreva para <a class="lk" href={`mailto:${email}`}>{email}</a> ou ligue para {tel}.</p>
+    <p>Atualizada em 23 de dezembro de 2026.</p>
+    <h2>Quem responde pelos dados</h2>
+    <p>{empresa.razao}, CNPJ {empresa.cnpj}, R. Júlia Wanderley, 162, Centro, Ponta Grossa/PR, 84010-170. Para qualquer assunto sobre seus dados, escreva para <a class="lk" href={`mailto:${email}`}>{email}</a> ou ligue para <a class="lk" href={telHref}>{tel}</a>.</p>
+    <h2>Que dados usamos e para quê</h2>
+    <h3>Contato</h3>
+    <p>O formulário pede nome, telefone e mensagem. Ao enviar, ele abre o seu WhatsApp com o texto preenchido, e os dados só chegam ao hospital quando você envia a mensagem por lá. O site não guarda cópia. Usamos essas informações para responder e organizar o atendimento que você pediu.</p>
+    <h3>Estágio</h3>
+    <p>O formulário pede também e-mail, curso, instituição, período e áreas de interesse, e funciona da mesma forma. Usamos esses dados para avaliar o pedido e retornar o contato.</p>
+    <h3>Acesso ao site</h3>
+    <p>A empresa que hospeda o site registra dados técnicos, como endereço IP, data, hora e tipo de navegador. Eles servem para manter o site funcionando e protegido.</p>
+    <p>A base legal é o atendimento a um pedido seu, no caso dos formulários, e o interesse legítimo em manter o site seguro, no caso dos registros técnicos (artigo 7º, V e IX, da Lei 13.709/2018).</p>
+    <h2 id="cookies">Cookies</h2>
+    {gtm ? (<>
+      <p>Na primeira visita, perguntamos se você permite cookies de estatística e de anúncios. Sem a sua permissão, eles não são carregados, e o site funciona do mesmo jeito.</p>
+      <ul>
+        <li>Estatística: conta visitas e mostra quais páginas são mais acessadas. Usa serviços do Google.</li>
+        <li>Anúncios: mede se um anúncio trouxe você até aqui e pode ser usado para exibir anúncios da Wulf em outros sites e redes. Usa serviços do Google e da Meta.</li>
+        <li>Necessário: guardamos no seu navegador a escolha que você fez, por até seis meses, para não perguntar de novo a cada página.</li>
+      </ul>
+      <p>A base legal é o seu consentimento. Para mudar de ideia, use "Preferências de cookies" no rodapé de qualquer página. Você também pode apagar os cookies nas configurações do navegador.</p>
+    </>) : (
+      <p>Este site não usa cookies de estatística nem de anúncios.</p>
+    )}
+    <h2>Com quem os dados são compartilhados</h2>
+    <p>Não vendemos dados pessoais. Eles passam por empresas que prestam serviço ao hospital ou que você escolhe usar:</p>
+    <ul>
+      <li>Vercel, que hospeda o site.</li>
+      <li>WhatsApp, quando você envia uma mensagem.</li>
+      {gtm && <li>Google e Meta, se você aceitar os cookies.</li>}
+      <li>Google Maps, Instagram e SimplesPet (área Meus Pets), quando você abre esses links. Cada um tem a própria política.</li>
+    </ul>
+    <p>Algumas dessas empresas guardam dados fora do Brasil, principalmente nos Estados Unidos. Também podemos fornecer informações quando a lei ou uma ordem judicial exigir.</p>
+    <h2>Por quanto tempo</h2>
+    <p>As conversas e os dados de contato ficam guardados enquanto forem necessários para o atendimento ou para cumprir obrigações legais. Depois disso, são apagados.</p>
+    <h2>Seus direitos</h2>
+    <p>Você pode perguntar se tratamos seus dados, pedir acesso, correção, portabilidade ou exclusão, saber com quem foram compartilhados, se opor a um uso e retirar um consentimento. Basta escrever para <a class="lk" href={`mailto:${email}`}>{email}</a>. Podemos pedir uma confirmação de identidade antes de responder.</p>
+    <p>Se a resposta não resolver, você pode procurar a Autoridade Nacional de Proteção de Dados (ANPD).</p>
+    <h2>Fotos publicadas</h2>
+    <p>Se você ou o seu animal aparece em uma foto deste site e quer que ela seja retirada, escreva para o mesmo e-mail.</p>
+    <h2>Mudanças nesta política</h2>
+    <p>Quando o texto mudar, a data no início da página muda junto.</p>
   </div></section>
 </Base>

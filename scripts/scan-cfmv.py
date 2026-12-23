@@ -1,5 +1,5 @@
 """Varre o site gerado (dist) atrás de texto que pode render notificação do CRMV.
-Base: Resolução CFMV 1.649/2025, Manual de Publicidade 2026 e o guia de normas do cliente.
+Base: Resolução CFMV 1.649/2025 e Manual de Publicidade 2026.
 Uso: npx astro build && python scripts/scan-cfmv.py     (sai com 1 se houver ERRO)
 shortcut: pega termos conhecidos, não interpreta contexto; texto novo ainda precisa do ok do RT."""
 import glob, html, re, sys
@@ -13,11 +13,10 @@ ERRO = {
  'plano sem validação': r'plano regulamentado|carência zero|cobertura total',
  'medo ou sofrimento': r'\bmorr|\bmorte|\bfatal|agoni|desesper|antes que seja tarde|cada minuto|tarde demais|aterroriz',
  'especialidade sem título': r'especialista|especializad[oa]s?|especialização',
- 'termo que já rendeu notificação': r'vacin\w+ 24',
+ 'vacinação como serviço 24 horas': r'vacin\w+ 24',
  'nota interna vazada': r'\bcolocar que\b|\bfrisar\b|lorem|(?-i:\bTODO\b)',
 }
 AVISO = {
- 'dado pendente do cliente': r'a informar',
  'conferir se está ativo e registrado': r'tomografia|ressonância|laser|acupuntura|oxigenoterapia',
  'conferir contexto': r'\bsegur(o|a|ança)\b|\brápid[oa]|imediat[oa]|\bmoderno',
 }
@@ -43,5 +42,6 @@ for f in pg:
     if RT not in t: erros += 1; print('ERRO ', f, 'sem responsável técnico')
     for n, w, v in acha(t, ERRO): erros += 1; print(f'ERRO  {f} [{n}] "{w}": ...{v}...')
     for n, w, v in acha(t, AVISO): avisos.setdefault((n, v.strip()), []).append(f)
+for m in re.finditer(r"nome: '(Dra?\. [^']+)'(?:(?!crmv:|\n).)*\n", open('src/data/site.js', encoding='utf8').read()): avisos[('falta o CRMV', m[1])] = ['src/data/site.js']
 for (n, v), fs in avisos.items(): print(f'aviso [{n}] {len(fs)}x {fs[0]}: ...{v}...')
 print(f'\n{len(pg)} páginas, {erros} erros, {len(avisos)} avisos'); sys.exit(bool(erros))

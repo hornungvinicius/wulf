@@ -1,13 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import { email, rt } from '../data/site.js';
+import { email, tel, telHref, rt, empresa } from '../data/site.js';
 ---
-<!-- RASCUNHO: a Wulf precisa validar este texto antes de publicar -->
 <Base titulo="Termos de uso | Wulf Hospital Veterinário" desc="Condições de uso do site do Wulf Hospital Veterinário.">
   <section class="capa so c-petro"><div><h1>Termos de uso</h1></div></section>
   <section class="sec miolo"><div class="prosa" style="margin-inline:auto">
-    <h2>Conteúdo</h2><p>Os textos deste site são informativos e não substituem a consulta. Diagnóstico e tratamento dependem da avaliação presencial de um médico veterinário. Em emergência, ligue para o hospital.</p>
-    <h2>Marca, textos e imagens</h2><p>A marca, os textos e as imagens pertencem ao Wulf Hospital Veterinário ou a quem os licenciou. Para reproduzir algum material, peça autorização em <a class="lk" href={`mailto:${email}`}>{email}</a>.</p>
-    <h2>Responsabilidade técnica</h2><p>{rt}.</p>
+    <p>Atualizados em 23 de dezembro de 2026.</p>
+    <h2>Quem mantém o site</h2><p>{empresa.razao}, CNPJ {empresa.cnpj}, R. Júlia Wanderley, 162, Centro, Ponta Grossa/PR, 84010-170. {rt}.</p>
+    <h2>Conteúdo informativo</h2><p>Os textos deste site, inclusive os do blog, são informativos e não substituem a consulta. Diagnóstico e tratamento dependem da avaliação presencial de um médico veterinário, e o resultado varia de um animal para outro.</p>
+    <h2>Emergência</h2><p>Não use o formulário em uma emergência. Ligue para <a class="lk" href={telHref}>{tel}</a>, a qualquer hora.</p>
+    <h2>Serviços e Plano Bem-Estar</h2><p>As páginas de serviços apresentam as áreas de atendimento e não são uma proposta comercial. No Plano Bem-Estar, valem as condições do contrato, entregue antes da assinatura.</p>
+    <h2>Marca, textos e imagens</h2><p>A marca, os textos e as imagens pertencem ao Wulf Hospital Veterinário ou a quem os licenciou. Algumas imagens de animais são ilustrativas. Para reproduzir algum material, peça autorização em <a class="lk" href={`mailto:${email}`}>{email}</a>.</p>
+    <h2>Links para outros sites</h2><p>WhatsApp, Instagram, Google Maps e Meus Pets são serviços de outras empresas, com regras próprias.</p>
+    <h2>Privacidade</h2><p>O uso de dados pessoais está explicado na <a class="lk" href="/politica-de-privacidade">política de privacidade</a>.</p>
+    <h2>Lei aplicável</h2><p>Estes termos seguem a legislação brasileira.</p>
   </div></section>
 </Base>

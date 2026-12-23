@@ -1,0 +1,13 @@
+---
+const { gtm } = Astro.props;
+---
+<section class="aviso" aria-label="Aviso de cookies" data-cookies={gtm} hidden>
+  <p>Usamos cookies para contar visitas e medir anúncios. Eles só são usados se você permitir. <a class="lk" href="/politica-de-privacidade#cookies">Ver detalhes</a></p>
+  <fieldset data-tipos hidden>
+    <legend class="so-leitor">Cookies que você permite</legend>
+    <label><input type="checkbox" name="estatistica" />Estatística de visitas</label>
+    <label><input type="checkbox" name="anuncios" />Medição de anúncios</label>
+  </fieldset>
+  <div class="aviso-b"><button type="button" data-c="nao">Recusar</button><button type="button" data-c="sim">Aceitar</button><button type="button" data-c="escolher">Escolher</button></div>
+</section>
+<script>import '../scripts/cookies.js';</script>

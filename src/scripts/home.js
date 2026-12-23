@@ -105,6 +105,8 @@ tiras.forEach((t, i) => { t.addEventListener('click', () => abre(i)); t.addEvent
 mm.add({ ok: '(prefers-reduced-motion: no-preference)', largo: '(min-width: 1101px)' }, (ctx) => {
   const { ok, largo } = ctx.conditions;
   if (!ok) return;
+  // no toque, uma arrastada anda uma tela inteira: cada cena ganha mais rolagem e responde mais macio
+  const macio = (n) => (largo ? n : 1.2);
 
   // hero sai em camadas
   gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: 'bottom top', scrub: true } })
@@ -115,7 +117,7 @@ mm.add({ ok: '(prefers-reduced-motion: no-preference)', largo: '(min-width: 1101
   // fita anda sozinha e acelera com a rolagem
   const fita = $$('[data-fita]').find((f) => f.getClientRects().length), tp = $('textPath', fita), volta = tp.getComputedTextLength() / 12;
   let off = 0, vel = 0;
-  const gira = (_, dt) => { vel *= 0.94; off = (off - (0.045 + Math.abs(vel) * 0.00035) * dt) % volta; tp.setAttribute('startOffset', off); };
+  const gira = (_, dt) => { vel *= 0.94; off = (off - (largo ? 0.045 + Math.abs(vel) * 0.00035 : 0.028 + Math.min(Math.abs(vel) * 0.00005, 0.1)) * dt) % volta; tp.setAttribute('startOffset', off); };
   const st = ScrollTrigger.create({ trigger: fita, start: 'top bottom', end: 'bottom top', onUpdate: (s) => (vel = s.getVelocity()), onToggle: (s) => (s.isActive ? gsap.ticker.add(gira) : gsap.ticker.remove(gira)) });
   if (st.isActive) gsap.ticker.add(gira);
 
@@ -124,8 +126,10 @@ mm.add({ ok: '(prefers-reduced-motion: no-preference)', largo: '(min-width: 1101
   const cor = ['#FBE3AE', '#C5E8E0', '#A3D8CC', '#8CC3BE'], sol = { a: 166 }, em = [166, 124, 56, 14];
   const poe = () => { const r = lua.offsetWidth / 2, g = (sol.a * Math.PI) / 180; gsap.set(astro, { x: Math.cos(g) * r, y: -Math.sin(g) * r }); };
   dp.classList.add('anima'); poe();
-  const cabe = dp.scrollHeight <= innerHeight + 2; // só prende a tela se a seção inteira couber nela
-  const tl = gsap.timeline({ defaults: { duration: 0.8, ease: 'power1.inOut' }, scrollTrigger: { trigger: dp, scrub: 0.6, invalidateOnRefresh: true, onRefresh: poe, ...(cabe ? { start: 'top top', end: '+=170%', pin: true, anticipatePin: 1 } : { start: 'top 30%', end: 'bottom 80%' }) } });
+  // prende a tela quando a seção cabe; no celular ela pode ser mais alta: prende pelo rodapé se as quatro horas continuarem na tela
+  const sobra = dp.scrollHeight - innerHeight, cabe = sobra <= 2;
+  const prende = cabe || (!largo && horas[0].getBoundingClientRect().top - dp.getBoundingClientRect().top - sobra >= -10);
+  const tl = gsap.timeline({ defaults: { duration: 0.8, ease: 'power1.inOut' }, scrollTrigger: { trigger: dp, scrub: macio(0.6), invalidateOnRefresh: true, onRefresh: poe, ...(prende ? { start: cabe ? 'top top' : 'bottom bottom', end: largo ? '+=170%' : '+=320%', pin: true, anticipatePin: 1 } : { trigger: lua, start: 'top 95%', end: 'bottom 35%' }) } });
   gsap.set(horas.map((h) => h.firstElementChild), { transformOrigin: (i) => (largo ? (i < 2 ? '100% 100%' : '0% 100%') : '50% 100%') });
   gsap.set(horas[0].firstElementChild, { scale: 1.28 });
   tl.to({}, { duration: 0.25 });
@@ -146,24 +150,24 @@ mm.add({ ok: '(prefers-reduced-motion: no-preference)', largo: '(min-width: 1101
 
   // cartas: a de baixo recua quando a próxima chega
   const cartas = $$('[data-carta]');
-  cartas.slice(0, -1).forEach((c, i) => gsap.to(c, { scale: 0.93, rotation: i % 2 ? 1.6 : -1.6, ease: 'none', scrollTrigger: { trigger: cartas[i + 1], start: 'top bottom', end: 'top 25%', scrub: true } }));
+  cartas.slice(0, -1).forEach((c, i) => gsap.to(c, { scale: 0.93, rotation: i % 2 ? 1.6 : -1.6, ease: 'none', scrollTrigger: { trigger: cartas[i + 1], start: 'top bottom', end: 'top 25%', scrub: largo ? true : 0.6 } }));
 
   // frase acende palavra por palavra
   const sp = SplitText.create('.areas-p', { type: 'words', wordsClass: 'pv' });
-  gsap.fromTo(sp.words, { opacity: 0.16 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '.areas-p', start: 'top 78%', end: 'bottom 55%', scrub: true } });
+  gsap.fromTo(sp.words, { opacity: 0.16 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '.areas-p', start: largo ? 'top 78%' : 'top 88%', end: largo ? 'bottom 55%' : 'bottom 45%', scrub: largo ? true : 0.8 } });
 
   // cão e gato sobem junto com o muro
-  gsap.from('.l-cao .sobe', { yPercent: 46, ease: 'none', scrollTrigger: { trigger: '.canto-g', start: 'top 85%', end: 'top 20%', scrub: 0.5 } });
-  gsap.from('.l-gato .sobe', { yPercent: 46, ease: 'none', scrollTrigger: { trigger: '.canto-g', start: largo ? 'top 65%' : 'top 40%', end: largo ? 'top 5%' : 'top -20%', scrub: 0.5 } });
+  gsap.from('.l-cao .sobe', { yPercent: 46, ease: 'none', scrollTrigger: { trigger: '.canto-g', start: largo ? 'top 85%' : 'top 95%', end: largo ? 'top 20%' : 'top 5%', scrub: macio(0.5) } });
+  gsap.from('.l-gato .sobe', { yPercent: 46, ease: 'none', scrollTrigger: { trigger: largo ? '.canto-g' : '.l-gato', start: largo ? 'top 65%' : 'top 95%', end: 'top 5%', scrub: macio(0.5) } });
 
   // faixa se desenha atrás do carrossel
-  gsap.from('[data-linha]', { drawSVG: '0%', ease: 'none', scrollTrigger: { trigger: '[data-clinica]', start: 'top 75%', end: 'bottom 80%', scrub: 0.4 } });
+  gsap.from('[data-linha]', { drawSVG: '0%', ease: 'none', scrollTrigger: { trigger: '[data-clinica]', start: 'top 75%', end: 'bottom 80%', scrub: macio(0.4) } });
 
   // tiras de pacientes sobem em sequência
-  gsap.from(tiras, { yPercent: 28, ease: 'power2.out', stagger: 0.06, scrollTrigger: { trigger: '[data-sanfona]', start: 'top 95%', end: 'top 45%', scrub: 0.5 } });
+  gsap.from(tiras, { yPercent: 28, ease: 'power2.out', stagger: 0.06, scrollTrigger: { trigger: '[data-sanfona]', start: 'top 95%', end: largo ? 'top 45%' : 'top 18%', scrub: macio(0.5) } });
 
   // polaroids balançam pela velocidade
-  gsap.from(polas, { x: 260, ease: 'none', stagger: 0.02, scrollTrigger: { trigger: '.time', start: 'top 80%', end: 'top 10%', scrub: 0.5 } });
+  gsap.from(polas, { x: 260, ease: 'none', stagger: 0.02, scrollTrigger: { trigger: '.time', start: 'top 80%', end: 'top 10%', scrub: macio(0.5) } });
   const pend = polas.map((p) => gsap.quickTo(p, 'rotation', { duration: 0.7, ease: 'power3.out' }));
   const base = polas.map((p) => parseFloat(getComputedStyle(p).getPropertyValue('--g')));
   polas.forEach((p, i) => gsap.set(p, { rotation: base[i] }));
@@ -172,7 +176,7 @@ mm.add({ ok: '(prefers-reduced-motion: no-preference)', largo: '(min-width: 1101
   varal.addEventListener('scroll', balanca, { passive: true });
 
   // petiscos chegam rolando, em fila, cada um no seu mês
-  gsap.from('[data-petisco]', { x: () => -innerWidth, rotation: -540, ease: 'power1.out', stagger: { each: 0.09, from: 'end' }, scrollTrigger: { trigger: '[data-ano]', start: 'top 98%', end: 'top 45%', scrub: 0.6, invalidateOnRefresh: true } });
+  gsap.from('[data-petisco]', { x: () => -innerWidth, rotation: -540, ease: 'power1.out', stagger: { each: 0.09, from: 'end' }, scrollTrigger: { trigger: '[data-ano]', start: 'top 98%', end: largo ? 'top 45%' : 'top 15%', scrub: macio(0.6), invalidateOnRefresh: true } });
 
   return () => { gsap.ticker.remove(gira); varal.removeEventListener('scroll', balanca); dp.classList.remove('anima'); sp.revert(); };
 });

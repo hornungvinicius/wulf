@@ -21,7 +21,7 @@ if "GPOS" in F:
                     for h in C.values():
                         v=s.Class1Record[a].Class2Record[s.ClassDef2.classDefs.get(h,0)].Value1
                         if v and getattr(v,"XAdvance",0): K.setdefault((g,h),v.XAdvance)
-P=["Sempre","Sempre aberto","juntos","cuidado","madrugada","joga!","ano","cada um","gente","perto","Aline","Alexandre","Andriele","Antonielle","Bruna","Carina","Carolina","Guilherme","Joslaine","Lícia","Maria Laura","Maria Luiza","Nayara","Nikolly","Raphaela"]+sys.argv[1:]
+P=["Sempre","joga!","Aline","Alexandre","Andriele","Antonielle","Bruna","Carina","Carolina","Guilherme","Joslaine","Lícia","Maria Laura","Maria Luiza","Nayara","Nikolly","Raphaela"]+sys.argv[1:]
 o={}
 for p in P:
     x=0;pen=SVGPathPen(G,ntos=lambda v:str(round(v)));bp=BoundsPen(G);ant=None
