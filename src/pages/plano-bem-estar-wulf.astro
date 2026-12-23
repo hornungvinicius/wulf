@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Botao from '../components/Botao.astro';
+import Faq from '../components/Faq.astro';
+import Chamada from '../components/Chamada.astro';
+import { zap } from '../data/site.js';
+const msg = 'Oi! Quero saber mais sobre o Plano Bem-Estar Wulf.';
+const faq = [
+  ['Quem pode contratar?', 'Responsáveis por cães e gatos em diferentes fases da vida. A equipe orienta conforme o perfil do animal.'],
+  ['Como funciona a contratação?', 'Pelo WhatsApp, telefone ou presencialmente. A equipe apresenta as opções e define o formato com você.'],
+  ['O que está incluso?', 'O plano organiza consultas, exames de rotina e acompanhamento. Os itens variam conforme o formato contratado.'],
+  ['Onde vejo coberturas, carências e limites?', 'No contrato, antes de assinar. A equipe explica cada item com você.'],
+  ['É possível incluir mais de um animal?', 'Sim. A equipe monta a proposta conforme o número de animais e o perfil de cada um.'],
+];
+---
+<Base titulo="Plano Bem-Estar Wulf para cães e gatos" desc="Consultas, exames de rotina e acompanhamento organizados ao longo do ano. Conheça o Plano Bem-Estar da Wulf, em Ponta Grossa/PR." msg={msg}>
+  <section class="capa c-ambar"><div><h1>Plano Bem-Estar</h1><p>Consultas, exames de rotina e acompanhamento organizados ao longo do ano.</p><Botao href={zap(msg)} icone="whatsapp">Chamar no WhatsApp</Botao></div><img class="capa-bicho" src="/img/dupla-centro.webp" alt="Cachorro caramelo e gato preto e branco lado a lado" width="1200" height="1133" /></section>
+  <section class="sec miolo">
+    <h2 class="t1">Como começa</h2>
+    <ol class="passos" style="margin-top:clamp(36px,5vw,72px)"><li class="c-menta">Você chama no WhatsApp ou liga.</li><li class="c-ambar">A equipe explica as opções do plano.</li><li class="c-teal">Vocês escolhem juntos o formato para o seu animal.</li><li class="c-petro">Uma avaliação clínica abre o acompanhamento.</li></ol>
+  </section>
+  <section class="sec miolo duas"><h2 class="t2">Antes de contratar</h2><Faq itens={faq} /></section>
+  <Chamada titulo="Monte o plano do seu animal" apoio="Informe idade, porte e rotina. A equipe apresenta as opções e tira as dúvidas antes da contratação." msg={msg} />
+</Base>

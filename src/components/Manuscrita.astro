@@ -1,0 +1,10 @@
+---
+// Palavra em Reginetta, em imagem (scripts/manuscrita.py + scripts/artes.py)
+import dados from '../data/manuscrita.json';
+const { p, class: c = '', muda = false } = Astro.props;
+const g = dados[p];
+if (!g) throw new Error(`Rode scripts/manuscrita.py "${p}" e scripts/artes.py`);
+const [, , w, h] = g.v.split(' ').map(Number);
+const slug = p.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+<img class:list={['manu', c]} src={`/img/letra/${slug}.webp`} alt={muda ? '' : p} width={Math.round((170 * w) / h)} height="170" loading={muda ? 'eager' : 'lazy'} draggable="false" />

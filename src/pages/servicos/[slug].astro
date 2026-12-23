@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import Botao from '../../components/Botao.astro';
+import Foto from '../../components/Foto.astro';
+import Faq from '../../components/Faq.astro';
+import Icone from '../../components/Icone.astro';
+import Chamada from '../../components/Chamada.astro';
+import { servicos, zap } from '../../data/site.js';
+export const getStaticPaths = () => servicos.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props;
+---
+<Base titulo={`${s.seo} | Wulf`} desc={s.texto.slice(0, 155).replace(/\s\S*$/, '')} msg={s.msg}>
+  <section class={`capa c-${s.cor}`}>
+    <div><h1>{s.titulo}</h1><p>{s.chamada}</p><Botao href={zap(s.msg)} icone="whatsapp">Chamar no WhatsApp</Botao></div>
+    <Foto src={s.img} nome={s.foto} pos={s.pos} />
+  </section>
+  <section class="sec miolo duas">
+    <div class="prosa"><p>{s.texto}</p>{s.blocos.map(([t, p]) => <><h2>{t}</h2><p>{p}</p></>)}</div>
+    <ul class="faz">{s.itens.map((i) => <li><Icone nome="check" tam={26} />{i}</li>)}</ul>
+  </section>
+  <section class="sec miolo duas"><h2 class="t2">Antes de vir</h2><Faq itens={s.faq} /></section>
+  <Chamada msg={s.msg} />
+</Base>

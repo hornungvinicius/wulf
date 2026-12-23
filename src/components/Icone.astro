@@ -1,0 +1,10 @@
+---
+// Lucide; WhatsApp e Instagram vêm do Simple Icons porque o Lucide não tem marcas
+const { nome, tam = 22 } = Astro.props;
+const lucide = import.meta.glob('/node_modules/lucide-static/icons/{arrow-right,arrow-left,phone,menu,x,plus,map-pin,check,heart,clock,mail,circle-parking}.svg', { query: '?raw', import: 'default', eager: true });
+const marcas = import.meta.glob('/node_modules/simple-icons/icons/{whatsapp,instagram}.svg', { query: '?raw', import: 'default', eager: true });
+const marca = marcas[`/node_modules/simple-icons/icons/${nome}.svg`];
+const svg = marca ?? lucide[`/node_modules/lucide-static/icons/${nome}.svg`];
+if (!svg) throw new Error(`Ícone não encontrado: ${nome}`);
+---
+<span class:list={['ico', marca && 'marca']} aria-hidden="true" style={`--t:${tam}px`} set:html={svg.replace(/<!--[\s\S]*?-->|<title>.*?<\/title>/g, '').trim()} />

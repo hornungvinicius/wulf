@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import Botao from '../components/Botao.astro';
+import { tel, telHref, zap, mapa, email, rt } from '../data/site.js';
+---
+<Base titulo="Contato | Wulf Hospital Veterinário em Ponta Grossa" desc="Ligue (42) 3323-5392 ou chame no WhatsApp. R. Júlia Wanderley, 162, Centro, Ponta Grossa/PR. Aberto 24 horas, com estacionamento próprio.">
+  <section class="capa so c-petro"><div><h1>Fale com a gente</h1><a class="fone" href={telHref}>{tel}</a><p style="margin-top:0">Em urgência, ligue antes de sair de casa. A equipe orienta o transporte e se prepara para receber vocês.</p></div></section>
+  <section class="sec miolo duas">
+    <div class="prosa">
+      <h2>Onde fica</h2>
+      <p>R. Júlia Wanderley, 162, Centro<br />Ponta Grossa/PR, 84010-170<br />Estacionamento próprio</p>
+      <p><a class="lk" href={`mailto:${email}`}>{email}</a></p>
+      <Botao href={mapa} icone="map-pin">Ver no mapa</Botao>
+      <p class="nota">{rt}</p>
+    </div>
+    <form class="form" data-form="Oi! Vim pelo site.">
+      <h2 class="t2 w">Envie sua mensagem</h2>
+      <label>Nome<input name="Nome" autocomplete="name" required /></label>
+      <label>Telefone<input name="Telefone" type="tel" autocomplete="tel" required /></label>
+      <label class="w">Mensagem<textarea name="Mensagem" required></textarea></label>
+      <button class="bt"><span>Enviar pelo WhatsApp</span><span class="bt-c"><Icone nome="arrow-right" /></span></button>
+    </form>
+  </section>
+  <section class="sec miolo duas" id="estagio">
+    <div class="prosa"><h2 class="t2">Quer estagiar na Wulf?</h2><p>Recebemos estudantes de medicina veterinária. O retorno depende das vagas abertas e do perfil.</p></div>
+    <form class="form" data-form="Oi! Tenho interesse em estágio na Wulf.">
+      <label class="w">Nome completo<input name="Nome" autocomplete="name" required /></label>
+      <label>Telefone<input name="Telefone" type="tel" autocomplete="tel" required /></label>
+      <label>E-mail<input name="E-mail" type="email" autocomplete="email" required /></label>
+      <label>Curso e instituição<input name="Curso e instituição" required /></label>
+      <label>Período ou ano<input name="Período" required /></label>
+      <label class="w">Áreas de interesse e disponibilidade<textarea name="Interesse e disponibilidade"></textarea></label>
+      <button class="bt"><span>Enviar pelo WhatsApp</span><span class="bt-c"><Icone nome="arrow-right" /></span></button>
+    </form>
+  </section>
+  <script>
+    import { zap } from '../data/site.js';
+    // shortcut: sem servidor, o formulário abre o WhatsApp preenchido; trocar quando houver envio por e-mail
+    document.querySelectorAll('[data-form]').forEach((f) => f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const linhas = [...new FormData(f)].filter(([, v]) => v.trim()).map(([k, v]) => `${k}: ${v.trim()}`);
+      open(zap([f.dataset.form, ...linhas].join('\n')), '_blank', 'noopener');
+    }));
+  </script>
+</Base>

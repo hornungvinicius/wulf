@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icone from '../../components/Icone.astro';
+import Chamada from '../../components/Chamada.astro';
+import { servicos } from '../../data/site.js';
+---
+<Base titulo="Serviços veterinários em Ponta Grossa | Wulf" desc="Consulta 24h, exames, internação, cirurgia e áreas como ortopedia, cardiologia, gastroenterologia e oftalmologia para cães e gatos em Ponta Grossa/PR.">
+  <section class="capa so c-teal"><div><h1>Serviços veterinários</h1><p>Consulta, exame, internação e cirurgia no mesmo prédio, a qualquer hora.</p></div></section>
+  <div class="lista miolo-l">
+    {servicos.map((s) => <a class={`c-${s.cor}`} href={`/servicos/${s.slug}`}><h2>{s.nome}</h2><p>{s.chamada}</p><span class="bt-c"><Icone nome="arrow-right" tam={26} /></span></a>)}
+  </div>
+  <div class="sec"></div>
+  <Chamada />
+</Base>

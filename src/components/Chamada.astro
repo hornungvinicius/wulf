@@ -1,0 +1,24 @@
+---
+import Botao from './Botao.astro';
+import Icone from './Icone.astro';
+import Foto from './Foto.astro';
+import { tel, telHref, zap, mapa, email } from '../data/site.js';
+const { titulo = 'Fale com a Wulf', apoio = 'Atendimento 24 horas, todos os dias. Em caso de urgência, ligue antes de sair de casa para a equipe orientar o transporte.', msg } = Astro.props;
+---
+<section class="chamada">
+  <div class="miolo chamada-g">
+    <div class="chamada-t">
+      <h2 class="t1">{titulo}</h2>
+      <p class="apoio">{apoio}</p>
+      <ul class="dados">
+        <li><Icone nome="phone" /><a href={telHref}>{tel}</a></li>
+        <li><Icone nome="map-pin" /><a href={mapa} target="_blank" rel="noopener">R. Júlia Wanderley, 162, Centro, Ponta Grossa/PR</a></li>
+        <li><Icone nome="clock" />Aberto 24 horas, inclusive feriados</li>
+        <li><Icone nome="circle-parking" />Estacionamento próprio</li>
+        <li><Icone nome="mail" /><a href={`mailto:${email}`}>{email}</a></li>
+      </ul>
+      <Botao href={zap(msg)} icone="whatsapp">Chamar no WhatsApp</Botao>
+    </div>
+    <Foto src="recepcao-1" nome="Recepção do Wulf Hospital Veterinário, com o balcão de madeira e a marca do hospital" pos="70% 50%" />
+  </div>
+</section>

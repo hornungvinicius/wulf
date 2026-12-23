@@ -1,0 +1,7 @@
+---
+// Sem src, mostra o espaço reservado. Com src, mostra a foto.
+const { nome, src, pos, class: c = '' } = Astro.props;
+---
+{src
+  ? <img class:list={['foto', 'foto-img', c]} src={`/img/fotos/${src}.webp`} alt={nome} loading="lazy" draggable="false" style={pos && `object-position:${pos}`} />
+  : <span class:list={['foto', c]} role="img" aria-label={`Espaço para foto: ${nome}`}><img src="/favicon.svg" alt="" width="72" height="72" loading="lazy" /><span>foto: {nome}</span></span>}

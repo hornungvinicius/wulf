@@ -1,0 +1,10 @@
+---
+import Icone from './Icone.astro';
+const { itens } = Astro.props;
+---
+<div class="faq">
+  {itens.map(([q, a]) => (
+    <details name="faq"><summary>{q}<span class="mais"><Icone nome="plus" /></span></summary><p>{a}</p></details>
+  ))}
+</div>
+<script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: itens.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })} />

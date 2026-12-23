@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { email, rt } from '../data/site.js';
+---
+<!-- RASCUNHO: a Wulf precisa validar este texto antes de publicar -->
+<Base titulo="Termos de uso | Wulf Hospital Veterinário" desc="Condições de uso do site do Wulf Hospital Veterinário.">
+  <section class="capa so c-petro"><div><h1>Termos de uso</h1></div></section>
+  <section class="sec miolo"><div class="prosa" style="margin-inline:auto">
+    <h2>Conteúdo</h2><p>Os textos deste site são informativos e não substituem a consulta. Diagnóstico e tratamento dependem da avaliação presencial de um médico veterinário. Em emergência, ligue para o hospital.</p>
+    <h2>Marca, textos e imagens</h2><p>A marca, os textos e as imagens pertencem ao Wulf Hospital Veterinário ou a quem os licenciou. Para reproduzir algum material, peça autorização em <a class="lk" href={`mailto:${email}`}>{email}</a>.</p>
+    <h2>Responsabilidade técnica</h2><p>{rt}.</p>
+  </div></section>
+</Base>

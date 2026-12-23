@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icone from '../../components/Icone.astro';
+import posts from '../../data/posts.json';
+const dataBR = (d) => new Date(d + 'T12:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base titulo="Blog | Wulf Hospital Veterinário" desc="Textos da equipe da Wulf sobre a saúde de cães, gatos e animais não convencionais.">
+  <section class="capa so c-teal"><div><h1>Para ler com seu companheiro de quatro patas</h1><p>Sintomas, prevenção e as dúvidas mais comuns no consultório.</p></div></section>
+  <section class="blog miolo"><ul style="margin-top:0">{posts.map((p) => <li><a href={`/blog/${p.slug}`}><h2 class="bh">{p.titulo}</h2><time datetime={p.data}>{dataBR(p.data)}</time><span class="bt-c"><Icone nome="arrow-right" /></span></a></li>)}</ul></section>
+</Base>

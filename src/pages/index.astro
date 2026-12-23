@@ -1,0 +1,165 @@
+---
+import Base from '../layouts/Base.astro';
+import Manuscrita from '../components/Manuscrita.astro';
+import Foto from '../components/Foto.astro';
+import Botao from '../components/Botao.astro';
+import Chamada from '../components/Chamada.astro';
+import posts from '../data/posts.json';
+import Icone from '../components/Icone.astro';
+import { servicos, equipe, pacientes, zap, rt } from '../data/site.js';
+const pilha = servicos.slice(0, 4);
+const area = Object.fromEntries(servicos.slice(4).map((s) => [s.nome, s]));
+const horas = [
+  ['07', 'Exames em jejum.', 'A coleta é feita cedo, no laboratório do próprio hospital.'],
+  ['14', 'Consultas, vacinas e retornos.', 'Atendimento com hora marcada pelo WhatsApp ou telefone.'],
+  ['21', 'Internação e pós-operatório.', 'A equipe permanece no hospital durante toda a noite.'],
+  ['03', 'Emergência com veterinário presente.', 'Ligue antes de vir para a equipe se preparar.'],
+];
+const clinica = [
+  ['recepcao-2', 'Recepção', '50% 60%'], ['consultorio-1', 'Consultório'], ['exames-ultrassom', 'Exames de imagem', '50% 60%'],
+  ['fachada', 'Fachada', '50% 40%'], ['consultorio-3', 'Consultório'], ['internacao', 'Internação', '50% 55%'],
+];
+const volta = (i, n) => (i > n / 2 ? i - n : i);
+const faixa = 'cães • gatos • consulta • exames • internação • cirurgia • ';
+const poses = ['esq', 'dir', 'cima', 'baixo'];
+const dataBR = (d) => new Date(d + 'T12:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
+---
+<Base home titulo="Wulf Hospital Veterinário 24h em Ponta Grossa">
+  <section class="hero" data-hero>
+    <div class="palco" data-palco>
+      <span class="mancha" aria-hidden="true"></span>
+      <h1 class="lema" data-lema>
+        <span class="so-leitor">Sempre aberto, 24 horas</span><Manuscrita p="Sempre" class="lema-m" muda />
+        <img class="lema-g" src="/img/letra/aberto.webp" srcset="/img/letra/aberto-p.webp 1200w, /img/letra/aberto.webp 2400w" sizes="92vw" alt="" width="2400" height="585" draggable="false" />
+      </h1>
+      <div class="dupla" data-dupla>
+        <img src="/img/dupla-centro.webp" srcset="/img/dupla-centro-p.webp 720w, /img/dupla-centro.webp 1200w" sizes="(max-width: 760px) 92vw, 640px" alt="Cachorro caramelo sorrindo ao lado de um gato preto e branco" width="1200" height="1133" fetchpriority="high" data-pose="centro" class="on" draggable="false" />
+        {poses.map((p) => <img data-src={`/img/dupla-${p}`} alt="" width="1200" height="1133" data-pose={p} draggable="false" />)}
+      </div>
+      <div class="hero-b">
+        <p><strong>Hospital veterinário para cães e gatos</strong> 24 horas no Centro de Ponta Grossa</p>
+        <Botao href={zap()} icone="whatsapp">Chamar no WhatsApp</Botao>
+        <small>{rt}</small>
+      </div>
+      <button class="bola" type="button" data-bola aria-label="Jogar a bolinha"><img src="/img/bola.webp" alt="" width="300" height="331" draggable="false" /><Manuscrita p="joga!" class="bola-t" /></button>
+    </div>
+    {[['g', 1440, 170, 'M-80 118 C 150 178, 400 66, 720 92 S 1230 150, 1540 44'], ['p', 620, 150, 'M-40 96 C 100 140, 220 40, 340 58 S 540 120, 680 34']].map(([k, w, h, d]) => (
+      <div class={`fita fita-${k}`} aria-hidden="true" data-fita>
+        <img src={`/img/letra/trilho-${k}.webp`} alt="" width={w} height={h} />
+        <svg viewBox={`0 0 ${w} ${h}`}><path id={`trilho-${k}`} d={d} fill="none" /><text dy="11"><textPath href={`#trilho-${k}`} startOffset="0">{faixa.repeat(12)}</textPath></text></svg>
+      </div>
+    ))}
+  </section>
+
+  <section class="dia" data-dia aria-labelledby="dia-t">
+    <div class="dia-p" data-dia-p>
+      <h2 id="dia-t" class="t1">Aqui o dia tem{' '}<br />24&nbsp;horas mesmo.</h2>
+      <ol class="horas">
+        {horas.map(([h, a, b], i) => <li style={`--a:${[166, 124, 56, 14][i]}`} data-hora><b>{h}h</b><p><strong>{a}</strong> {b}</p></li>)}
+      </ol>
+      <div class="lua">
+        <span class="astro" data-astro aria-hidden="true"></span>
+        <div class="digitos" aria-hidden="true">
+          <span class="col"><span data-col>{horas.map(([h]) => <i>{h[0]}</i>)}</span></span><span class="col"><span data-col>{horas.map(([h]) => <i>{h[1]}</i>)}</span></span><span class="agah">h</span>
+        </div>
+        <img class="sono" src="/img/dormindo.webp" srcset="/img/dormindo-p.webp 780w, /img/dormindo.webp 1500w" sizes="(max-width: 760px) 80vw, 46vw" alt="Cachorro caramelo e gato preto e branco dormindo encostados" width="1500" height="416" loading="lazy" data-sono />
+      </div>
+    </div>
+  </section>
+
+  <section class="serv">
+    <div class="pilha miolo-l">
+      <article class="carta c-petro" data-carta>
+        <div class="carta-t">
+          <h2>Da consulta à&nbsp;cirurgia, no&nbsp;mesmo endereço.</h2>
+          <Botao href="/servicos">Ver os serviços</Botao>
+        </div>
+        <Foto src="recepcao-3" nome="Recepção do Wulf Hospital Veterinário" pos="60% 50%" />
+      </article>
+      {pilha.map((s) => (
+        <article class:list={['carta', `c-${s.cor}`]} data-carta>
+          <div class="carta-t">
+            <h3>{s.nome}</h3>
+            <p>{s.chamada}</p>
+            <ul>{s.itens.slice(0, 3).map((i) => <li>{i}</li>)}</ul>
+            <Botao href={`/servicos/${s.slug}`}>Ver {s.nome.toLowerCase()}</Botao>
+          </div>
+          <Foto src={s.img} nome={s.foto} pos={s.pos} />
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="areas miolo">
+    <p class="areas-p">Um hospital completo para cães&nbsp;e&nbsp;gatos, com atendimento em <span class="nq"><a href={`/servicos/${area['ortopedia'].slug}`}>ortopedia</a>,</span> <span class="nq"><a href={`/servicos/${area['cardiologia'].slug}`}>cardiologia</a>,</span> <span class="nq"><a href={`/servicos/${area['gastroenterologia'].slug}`}>gastroenterologia</a>,</span> <a href={`/servicos/${area['oftalmologia'].slug}`}>oftalmologia</a> e <a href={`/servicos/${area['outras áreas'].slug}`}>outras&nbsp;áreas</a> no mesmo lugar.</p>
+  </section>
+
+  <section class="canto" data-canto>
+    <h2 class="t1 miolo centro">Na internação,<br />cada um no seu&nbsp;canto.</h2>
+    <p class="apoio centro">Cães e gatos ficam em ambientes separados, o que ajuda a reduzir o estresse durante a internação.</p>
+    <div class="canto-g">
+      <div class="lado l-cao" data-lado="cao"><div class="sobe"><img src="/img/beagle.webp" alt="Filhote de beagle com as patas apoiadas sobre a palavra cães" width="760" height="959" loading="lazy" /><div class="muro"><img class="som" src="/img/beagle.webp" alt="" width="760" height="959" loading="lazy" /><span>cães</span></div></div></div>
+      <div class="lado l-gato" data-lado="gato"><div class="sobe"><img src="/img/tigrado.webp" alt="Gato cinza tigrado com as patas apoiadas sobre a palavra gatos" width="760" height="1046" loading="lazy" /><div class="muro"><img class="som" src="/img/tigrado.webp" alt="" width="760" height="1046" loading="lazy" /><span>gatos</span></div></div></div>
+    </div>
+  </section>
+
+  <section class="clinica" data-clinica>
+    <svg class="linha" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <mask id="traco" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="900"><path data-linha d="M-40 700 C 180 380, 420 150, 700 250 S 900 760, 1160 690 S 1330 300, 1500 260" fill="none" stroke="#fff" stroke-width="64" /></mask>
+      <image href="/img/letra/linha.webp" width="1440" height="900" mask="url(#traco)" />
+    </svg>
+    <h2 class="t1 miolo centro">Conheça a clínica</h2>
+    <div class="roda" data-roda role="region" aria-roledescription="carrossel" aria-label="Fotos da clínica">
+      {clinica.map(([src, nome, pos], i) => <figure class="slide" data-slide={nome} style={`--d:${volta(i, clinica.length)};--a:${Math.abs(volta(i, clinica.length))}`}><Foto src={src} nome={`${nome} do Wulf Hospital Veterinário`} pos={pos} /></figure>)}
+    </div>
+    <p class="so-leitor" data-nome aria-live="polite">{clinica[0][1]}</p>
+    <div class="roda-c">
+      <button class="seta" type="button" data-ir="-1" aria-label="Foto anterior"><Icone nome="arrow-left" tam={24} /></button>
+      <Botao href="/sobre-nos">Conhecer a Wulf</Botao>
+      <button class="seta" type="button" data-ir="1" aria-label="Próxima foto"><Icone nome="arrow-right" tam={24} /></button>
+    </div>
+  </section>
+
+  <section class="pacs miolo">
+    <h2 class="t1 centro">Cada&nbsp;bichinho tem uma história&nbsp;aqui</h2>
+    <p class="apoio centro">Cães, gatos e animais não convencionais atendidos pela equipe da Wulf.</p>
+    <div class="sanfona" data-sanfona>
+      {pacientes.map((p, i) => <button type="button" class:list={['tira', !i && 'on']} data-tira aria-pressed={i ? 'false' : 'true'} aria-label={`${p.t}: ver foto`}><Foto src={p.img} nome={p.alt} pos={p.pos} /></button>)}
+    </div>
+    <div class="legs" aria-live="polite">{pacientes.map((p, i) => <div class:list={['leg', !i && 'on']} data-leg><h3>{p.t}</h3><p>{p.p}</p></div>)}</div>
+  </section>
+
+  <section class="time" data-curva>
+    <h2 class="t1 miolo centro">Quem cuida tem nome.</h2>
+    <div class="varal" data-varal tabindex="0" role="region" aria-label="Equipe, role para o lado"><div class="fio">
+      {equipe.map((e, i) => (
+        <figure class="pola" data-pola style={`--g:${[-4, 3, -2, 5, -3][i % 5]}deg`}>
+          <Foto src={e.img} nome={e.nome} pos="50% 25%" />
+          <Manuscrita p={e.s} />
+          <figcaption>{e.cargo}{e.crmv && <br />}{e.crmv}</figcaption>
+        </figure>
+      ))}
+    </div></div>
+  </section>
+
+  <section class="leia miolo">
+    <h2 class="t1 centro">Para ler com seu companheiro de&nbsp;quatro patas</h2>
+    <div class="leia-g">
+      {posts.slice(0, 4).map((p, i) => <a href={`/blog/${p.slug}`}>{!i && <Foto src="gato-internado" nome="Gato preto e branco deitado sobre uma manta azul" />}<h3>{p.titulo}</h3><time datetime={p.data}>{dataBR(p.data)}</time></a>)}
+    </div>
+    <div class="centro"><Botao href="/blog">Ver todos os textos</Botao></div>
+  </section>
+
+  <section class="plano centro" data-plano>
+    <h2 class="t1">Plano Bem-Estar</h2>
+    <p class="apoio centro plano-s">Doze meses de cuidado, já organizados.</p>
+    <div class="ano" data-ano aria-hidden="true">
+      {'jan fev mar abr mai jun jul ago set out nov dez'.split(' ').map((m, i) => <div class="mes"><img src={`/img/${['biscoito', 'racao', 'peixe', 'estrela'][i % 4]}.webp`} alt="" width="300" height="300" loading="lazy" data-petisco /><span>{m}</span></div>)}
+    </div>
+    <p class="apoio centro">Consultas, exames de rotina e acompanhamento ficam previstos ao longo do ano, em uma proposta montada conforme porte, idade e perfil do seu animal.</p>
+    <Botao href="/plano-bem-estar-wulf">Conhecer o plano</Botao>
+  </section>
+
+  <Chamada />
+  <script>import '../scripts/home.js';</script>
+</Base>

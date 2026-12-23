@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import Icone from '../components/Icone.astro';
+import Botao from '../components/Botao.astro';
+import { nav, tel, telHref, zap, mapa, instagram, email, meusPets, rt, servicos } from '../data/site.js';
+const { titulo, desc = 'Hospital veterinário 24 horas para cães e gatos no Centro de Ponta Grossa/PR. Consultas, exames, internação e cirurgias no mesmo endereço.', msg, home = false } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const aqui = Astro.url.pathname.replace(/\/$/, '');
+const ativo = (h) => aqui === h || aqui.startsWith(h + '/');
+const empresa = { '@context': 'https://schema.org', '@type': 'VeterinaryCare', name: 'Wulf Hospital Veterinário', url: Astro.site, telephone: '+55 42 3323-5392', email, image: new URL('/og.jpg', Astro.site), foundingDate: '2017', openingHours: 'Mo-Su 00:00-23:59', address: { '@type': 'PostalAddress', streetAddress: 'R. Júlia Wanderley, 162', addressLocality: 'Ponta Grossa', addressRegion: 'PR', postalCode: '84010-170', addressCountry: 'BR' }, sameAs: [instagram] };
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={url} />
+    <meta property="og:title" content={titulo} /><meta property="og:description" content={desc} /><meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/og.jpg', Astro.site)} /><meta property="og:locale" content="pt_BR" /><meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" /><meta name="theme-color" content="#C5E8E0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/rawline-900.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/rawline-500.woff2" as="font" type="font/woff2" crossorigin />
+    {home && <link rel="preload" href="/img/dupla-centro.webp" imagesrcset="/img/dupla-centro-p.webp 720w, /img/dupla-centro.webp 1200w" imagesizes="(max-width: 760px) 92vw, 640px" as="image" fetchpriority="high" />}
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(empresa)} />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+    <header class="topo" data-topo>
+      <nav class="topo-l" aria-label="Principal">
+        {nav.map(([n, h]) => <a href={h} aria-current={ativo(h) ? 'page' : undefined}>{n}</a>)}
+      </nav>
+      <a class="topo-logo" href="/" aria-label="Wulf Hospital Veterinário, página inicial">
+        <img src="/img/logo_petroleo.svg" alt="" width="572" height="250" />
+      </a>
+      <div class="topo-r">
+        <a class="so-largo" href={meusPets} target="_blank" rel="noopener">Meus pets</a>
+        <a class="topo-tel" href={telHref}><Icone nome="phone" tam={18} /><span>{tel}</span></a>
+        <a class="topo-zap" href={zap(msg)} target="_blank" rel="noopener">WhatsApp</a>
+        <button class="topo-menu" type="button" aria-label="Abrir menu" data-abrir><Icone nome="menu" tam={22} /></button>
+      </div>
+    </header>
+
+    <dialog class="menu" data-menu aria-label="Menu">
+      <button class="menu-x" type="button" aria-label="Fechar menu" data-fechar><Icone nome="x" tam={22} /></button>
+      <nav>{[['Início', '/'], ...nav, ['Meus pets', meusPets]].map(([n, h]) => <a href={h}>{n}</a>)}</nav>
+      <div class="menu-pe"><Botao href={zap(msg)} icone="whatsapp">Chamar no WhatsApp</Botao><a href={telHref}>{tel}</a></div>
+    </dialog>
+
+    <main id="conteudo"><slot /></main>
+
+    <footer class="pe">
+      <div class="miolo pe-g">
+        <img src="/img/logo_petroleo.svg" alt="Wulf Hospital Veterinário" width="572" height="250" loading="lazy" />
+        <address>
+          R. Júlia Wanderley, 162, Centro<br />Ponta Grossa/PR, 84010-170<br />
+          <a href={telHref}>{tel}</a><br /><a href={`mailto:${email}`}>{email}</a><br />Aberto 24 horas, todos os dias
+        </address>
+        <nav aria-label="Serviços">{servicos.slice(0, 4).map((s) => <a href={`/servicos/${s.slug}`}>{s.nome}</a>)}<a href="/servicos">Todos os serviços</a></nav>
+        <nav aria-label="Rodapé">{nav.slice(1).map(([n, h]) => <a href={h}>{n}</a>)}<a href="/contato#estagio">Estágio</a><a href={meusPets} target="_blank" rel="noopener">Meus pets</a></nav>
+        <div class="pe-s"><a href={instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icone nome="instagram" tam={22} /></a><a href={zap(msg)} target="_blank" rel="noopener" aria-label="WhatsApp"><Icone nome="whatsapp" tam={22} /></a><a href={mapa} target="_blank" rel="noopener" aria-label="Ver no mapa"><Icone nome="map-pin" tam={22} /></a></div>
+      </div>
+      <div class="miolo pe-f">
+        <p><strong>{rt}</strong><br />Algumas imagens de animais são ilustrativas.</p>
+        <p><a href="/politica-de-privacidade">Privacidade</a> <a href="/termos-de-uso">Termos de uso</a></p>
+        <p>Feito com <Icone nome="heart" tam={15} /><span class="so-leitor">carinho</span> por Krivo</p>
+      </div>
+    </footer>
+
+    <div class="barra" data-barra><a href={telHref}><Icone nome="phone" />Ligar</a><a href={zap(msg)} target="_blank" rel="noopener"><Icone nome="whatsapp" />WhatsApp</a></div>
+    <script>import '../scripts/geral.js';</script>
+  </body>
+</html>

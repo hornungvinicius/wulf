@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { email, tel } from '../data/site.js';
+---
+<!-- RASCUNHO: a Wulf precisa validar este texto antes de publicar -->
+<Base titulo="Política de privacidade | Wulf Hospital Veterinário" desc="Como o Wulf Hospital Veterinário trata os dados enviados por este site.">
+  <section class="capa so c-petro"><div><h1>Política de privacidade</h1></div></section>
+  <section class="sec miolo"><div class="prosa" style="margin-inline:auto">
+    <h2>Que dados este site usa</h2><p>Os formulários de contato e de estágio abrem o WhatsApp com a mensagem que você escreveu. O site não guarda essas informações. Elas chegam ao hospital quando você envia a mensagem.</p>
+    <h2>Para que servem</h2><p>Nome, telefone e mensagem são usados para responder ao seu contato, organizar o atendimento ou avaliar um pedido de estágio.</p>
+    <h2>Serviços de terceiros</h2><p>WhatsApp, Instagram, Google Maps e o portal Meus Pets têm políticas próprias. Ao abrir um desses links, valem as regras de cada serviço.</p>
+    <h2>Seus direitos</h2><p>Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode pedir acesso, correção ou exclusão dos seus dados. Escreva para <a class="lk" href={`mailto:${email}`}>{email}</a> ou ligue para {tel}.</p>
+  </div></section>
+</Base>

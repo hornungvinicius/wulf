@@ -1,0 +1,8 @@
+---
+import Icone from './Icone.astro';
+const { href, icone = 'arrow-right' } = Astro.props;
+const fora = href.startsWith('http');
+---
+<a class="bt" href={href} target={fora ? '_blank' : undefined} rel={fora ? 'noopener' : undefined}>
+  <span class="bt-t"><slot /></span><span class="bt-c"><Icone nome={icone} /></span>
+</a>
