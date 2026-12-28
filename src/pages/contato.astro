@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icone from '../components/Icone.astro';
 import Botao from '../components/Botao.astro';
 import { tel, telHref, zap, mapa, email, rt } from '../data/site.js';
+const areas = ['Medicina veterinária', 'Auxiliar veterinário', 'Estágio', 'Recepção e administrativo', 'Limpeza', 'Outra área'];
 ---
 <Base titulo="Contato | Wulf Hospital Veterinário em Ponta Grossa" desc="Ligue (42) 3323-5392 ou chame no WhatsApp. R. Júlia Wanderley, 162, Centro, Ponta Grossa/PR. Aberto 24 horas, com estacionamento próprio.">
   <section class="capa so c-petro"><div><h1>Fale com a gente</h1><a class="fone" href={telHref}>{tel}</a><p style="margin-top:0">Em urgência, ligue antes de sair de casa. A equipe orienta o transporte e se prepara para receber vocês.</p></div></section>
@@ -23,16 +24,16 @@ import { tel, telHref, zap, mapa, email, rt } from '../data/site.js';
       <button class="bt"><span>Enviar pelo WhatsApp</span><span class="bt-c"><Icone nome="arrow-right" /></span></button>
     </form>
   </section>
-  <section class="sec miolo duas" id="estagio">
-    <div class="prosa"><h2 class="t2">Quer estagiar na Wulf?</h2><p>Recebemos estudantes de medicina veterinária. O retorno depende das vagas abertas e do perfil.</p></div>
-    <form class="form" data-form="Oi! Tenho interesse em estágio na Wulf.">
+  <section class="sec miolo duas" id="trabalhe-conosco">
+    <div class="prosa"><h2 class="t2">Trabalhe conosco</h2><p>Recebemos contatos de profissionais de todas as áreas do hospital e de estudantes que procuram estágio. O retorno depende das vagas abertas e do perfil.</p><p>Quando a conversa abrir no WhatsApp, anexe também o seu currículo.</p></div>
+    <form class="form" data-form="Oi! Quero trabalhar na Wulf.">
       <label class="w">Nome completo<input name="Nome" autocomplete="name" required /></label>
       <label>Telefone<input name="Telefone" type="tel" autocomplete="tel" required /></label>
       <label>E-mail<input name="E-mail" type="email" autocomplete="email" required /></label>
-      <label>Curso e instituição<input name="Curso e instituição" required /></label>
-      <label>Período ou ano<input name="Período" required /></label>
-      <label class="w">Áreas de interesse e disponibilidade<textarea name="Interesse e disponibilidade"></textarea></label>
-      <p class="nota">Usamos estes dados só para avaliar o pedido de estágio. Veja a <a class="lk" href="/politica-de-privacidade">política de privacidade</a>.</p>
+      <label>Área de interesse<select name="Área de interesse" required><option value="">Escolha uma área</option>{areas.map((a) => <option>{a}</option>)}</select></label>
+      <label>Formação ou curso<input name="Formação ou curso" required /></label>
+      <label class="w">Experiência e disponibilidade<textarea name="Experiência e disponibilidade"></textarea></label>
+      <p class="nota">Usamos estes dados só para avaliar a sua candidatura. Veja a <a class="lk" href="/politica-de-privacidade">política de privacidade</a>.</p>
       <button class="bt"><span>Enviar pelo WhatsApp</span><span class="bt-c"><Icone nome="arrow-right" /></span></button>
     </form>
   </section>
