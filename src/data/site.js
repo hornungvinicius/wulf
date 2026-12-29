@@ -45,13 +45,14 @@ export const servicos = [
     titulo: 'Internação veterinária 24 horas', seo: 'Internação Veterinária 24h em Ponta Grossa',
     chamada: 'Acompanhamento da equipe dia e noite, com notícias periódicas para a família.',
     texto: 'A internação é para quem precisa de observação, soro, oxigênio, medicação na hora certa ou recuperação depois de uma cirurgia. A equipe está no hospital 24 horas e acompanha cada mudança no quadro.',
-    itens: ['Equipe no hospital 24 horas', 'Fluidoterapia, oxigenoterapia e medicação programada', 'Suporte a casos críticos e pós-operatório', 'Acompanhamento de animais idosos ou debilitados', 'Notícias periódicas para a família'],
+    itens: ['Equipe no hospital 24 horas', 'Fluidoterapia, oxigenoterapia e medicação programada', 'Suporte a casos críticos e pós-operatório', 'Acompanhamento de animais idosos ou debilitados', 'Notícias periódicas para a família', 'Sala exclusiva para visitas'],
     blocos: [
+      ['Uma sala só para visitas', 'Quem visita um animal internado tem uma sala exclusiva para esse encontro. O horário é combinado com a equipe, para respeitar o descanso e a segurança do paciente.'],
       ['Tudo perto', 'Laboratório, exames de imagem e centro cirúrgico ficam no mesmo hospital. Se o quadro muda, a equipe reavalia e pode pedir exame aqui mesmo.'],
     ],
     faq: [
       ['Quanto tempo dura a internação?', 'De algumas horas a alguns dias. O veterinário define o plano de tratamento e a frequência de medicação e monitoramento conforme o caso.'],
-      ['Posso visitar?', 'Pode. As visitas são combinadas com a equipe para respeitar o descanso e a segurança de quem está internado.'],
+      ['Posso visitar?', 'Pode. Temos uma sala exclusiva para visitas. O horário é combinado com a equipe, para respeitar o descanso e a segurança de quem está internado.'],
       ['Cães e gatos ficam juntos?', 'Não. Cada espécie tem seu ambiente, o que reduz o estresse.'],
       ['Como fico sabendo do meu animal?', 'A equipe entra em contato periodicamente para contar a evolução, os exames feitos e qualquer mudança no tratamento.'],
     ],
@@ -106,7 +107,7 @@ export const servicos = [
     msg: 'Oi! Quero marcar uma avaliação de ortopedia.',
   },
   {
-    slug: 'cardiologia-veterinaria', cor: 'menta', nome: 'cardiologia', foto: 'Equipamento de ultrassom usado no ecocardiograma', img: 'exames-ultrassom',
+    slug: 'cardiologia-veterinaria', cor: 'menta', nome: 'cardiologia', foto: 'Dr. Alexandre Chiesa, médico veterinário que atende cardiologia na Wulf', img: 'cardiologia',
     titulo: 'Cardiologia veterinária', seo: 'Cardiologia Veterinária em Ponta Grossa',
     chamada: 'Consulta, eletrocardiograma e ecocardiograma para cães e gatos.',
     texto: 'Avaliamos o coração de cães e gatos com consulta, eletrocardiograma e ecocardiograma. O acompanhamento é importante para raças predispostas, animais idosos e antes de cirurgias.',
@@ -167,19 +168,16 @@ export const servicos = [
 
 // s: chave do nome em manuscrita.json
 export const equipe = [
-  { s: 'Carina', img: 'equipe/carina', nome: 'Dra. Carina Guimaraes Dallazen', cargo: 'Médica veterinária e cofundadora', crmv: 'CRMV-PR 12.736', areas: 'Gastroenterologia, anestesiologia e diagnóstico por imagem', bio: 'Mestre pela FMVZ-USP, com pós-graduações e aperfeiçoamentos em Diagnóstico por Imagem, Direito Animal, Gastroenterologia, Reprodução Animal, Anestesiologia e Ultrassonografia. Pós-graduanda em Oncologia pela UNESP. Já foi docente em graduação e pós-graduação e atua como perita judicial pelo TJPR.' },
+  { s: 'Carina', img: 'equipe/carina', nome: 'Dra. Carina Guimaraes Dallazen', cargo: 'Médica veterinária e cofundadora', crmv: 'CRMV-PR 12.736', areas: 'Gastroenterologia, anestesiologia e diagnóstico por imagem', bio: 'Mestre pela FMVZ-USP, com pós-graduações e aperfeiçoamentos em Diagnóstico por Imagem, Direito Animal, Gastroenterologia, Reprodução Animal, Anestesiologia e Ultrassonografia. Pós-graduanda em Oncologia pela UNESP. É professora de graduação e pós-graduação e atua como perita judicial pelo TJPR.' },
   { s: 'Guilherme', img: 'equipe/guilherme', nome: 'Dr. Guilherme Dallazen Aguiar', cargo: 'Médico veterinário e cofundador', crmv: 'CRMV-PR 12.451', areas: 'Clínica cirúrgica, oftalmologia, ortopedia e geriatria', bio: 'Pós-graduações em Oftalmologia, Clínica Cirúrgica, Ortopedia e Geriatria. Pós-graduando em Neurologia pela Anclivepa. Formações em Ortopedia 360º e Desvios Angulares e aperfeiçoamento em Neurologia Veterinária pelo CIEV.' },
-  { s: 'Alexandre', img: 'equipe/alexandre', nome: 'Dr. Alexandre Chiesa', cargo: 'Médico veterinário', areas: 'Cardiologia e anestesia', bio: 'Formado pela Uniguaçu, com formação em Anestesiologia pelo PAV Curitiba e pós-graduação em Cardiologia pelo PAV São Paulo. Aperfeiçoamento em Anestesia Total Intravenosa Avançada, Ecocardiografia e Eletrocardiografia.' },
-  { s: 'Lícia', img: 'equipe/licia', nome: 'Dra. Lícia Frenzel Thomas', cargo: 'Médica veterinária', areas: 'Clínica médica', bio: 'Formada pela UFPel, com formação em Intensivismo e Clínica Médica de Pequenos Animais. Pós-graduação em andamento em Hematologia Veterinária.' },
-  { s: 'Andriele', img: 'equipe/andriele', nome: 'Dra. Andriele de Jesus Paulista', cargo: 'Médica veterinária', areas: 'Animais exóticos, internamento e clínica geral', bio: 'Formada pelo CESCAGE, com pós-graduações em Clínica Médica de Pequenos Animais pela RCVet e em Medicina de Animais Selvagens pela FACULESTE.' },
-  { s: 'Antonielle', img: 'equipe/antonielle', nome: 'Dra. Antonielle Barboza Ortiz', cargo: 'Médica veterinária', areas: 'Internamento e clínica geral', bio: 'Formada pelo CESCAGE, com formação em andamento em Clínica Médica de Pequenos Animais e Dermatologia Veterinária. Cursos em geriatria, neonatologia e Intervenções Assistidas por Animais.' },
-  { s: 'Bruna', img: 'equipe/bruna', nome: 'Dra. Bruna Teodoro de Souza', cargo: 'Médica veterinária', crmv: 'CRMV-PR 15.437', areas: 'Internamento e clínica geral', bio: 'Formada pelo CESCAGE, com pós-graduação em Clínica Médica de Pequenos Animais e pós-graduação em andamento em Cirurgia de Pequenos Animais.' },
-  { s: 'Raphaela', img: 'equipe/raphaela', nome: 'Dra. Raphaela dos Santos', cargo: 'Médica veterinária', areas: 'Internamento, clínica geral e plantão', bio: 'Formada pelo CESCAGE, com pós-graduação em Clínica Médica de Pequenos Animais pela UNYLEYA e pós-graduação em andamento em Acupuntura pela TUIUTI. Cursos em Comportamento de Felinos e Direito Animal.' },
-  { s: 'Joslaine', img: 'equipe/joslaine', nome: 'Dra. Joslaine Kerniske', cargo: 'Médica veterinária', areas: 'Internamento, clínica geral e plantão', bio: 'Graduada em Medicina Veterinária.' },
+  { s: 'Alexandre', img: 'equipe/alexandre', nome: 'Dr. Alexandre Chiesa', cargo: 'Médico veterinário prestador de serviço', areas: 'Cardiologia e anestesia', bio: 'Formado pela Uniguaçu, com formação em Anestesiologia pelo PAV Curitiba e pós-graduação em Cardiologia pelo PAV São Paulo. Aperfeiçoamento em Anestesia Total Intravenosa Avançada, Ecocardiografia e Eletrocardiografia.' },
+  { s: 'Lícia', img: 'equipe/licia', nome: 'Dra. Lícia Frenzel Thomas', cargo: 'Médica veterinária prestadora de serviço', crmv: 'CRMV-PR 7.436', areas: 'Clínica médica', bio: 'Formada pela UFPel, com formação em Intensivismo e Clínica Médica de Pequenos Animais. Pós-graduação em andamento em Hematologia Veterinária.' },
+  { s: 'Andriele', img: 'equipe/andriele', nome: 'Dra. Andriele de Jesus Paulista', cargo: 'Médica veterinária prestadora de serviço', crmv: 'CRMV-PR 24.847', areas: 'Animais exóticos, internamento e clínica geral', bio: 'Formada pelo CESCAGE, com pós-graduações em Clínica Médica de Pequenos Animais pela RCVet e em Medicina de Animais Selvagens pela FACULESTE.' },
+  { s: 'Antonielle', img: 'equipe/antonielle', nome: 'Dra. Antonielle Barboza Ortiz', cargo: 'Médica veterinária prestadora de serviço', crmv: 'CRMV-PR 23.570', areas: 'Internamento e clínica geral', bio: 'Formada pelo CESCAGE, com formação em andamento em Clínica Médica de Pequenos Animais e Dermatologia Veterinária. Cursos em geriatria, neonatologia e Intervenções Assistidas por Animais.' },
+  { s: 'Bruna', img: 'equipe/bruna', nome: 'Dra. Bruna Teodoro de Souza', cargo: 'Médica veterinária prestadora de serviço', crmv: 'CRMV-PR 15.437', areas: 'Internamento e clínica geral', bio: 'Formada pelo CESCAGE, com pós-graduação em Clínica Médica de Pequenos Animais e pós-graduação em andamento em Cirurgia de Pequenos Animais.' },
   { s: 'Aline', img: 'equipe/aline', nome: 'Aline Maria Stadler', cargo: 'Gestora', bio: 'Gestora de Processos e Pessoas pela Estácio, com extensão em Gestão de Conflitos, Gestão de Crise e Tomada de Decisão pela PUCRS.' },
-  { s: 'Nikolly', img: 'equipe/nikolly', nome: 'Nikolly Heidmann Soares', cargo: 'Secretária' },
   { s: 'Maria Luiza', img: 'equipe/maria-luiza', nome: 'Maria Luiza Scudlareck', cargo: 'Auxiliar veterinária' },
-  { s: 'Carolina', img: 'equipe/carolina', nome: 'Carolina dos Santos', cargo: 'Auxiliar veterinária' },
+  { s: 'Carolina', img: 'equipe/carolina', nome: 'Carolina dos Santos', cargo: 'Estagiária' },
   { s: 'Nayara', img: 'equipe/nayara', nome: 'Nayara Kwasney', cargo: 'Estagiária' },
   { s: 'Maria Laura', img: 'equipe/maria-laura', nome: 'Maria Laura Borges Iurkiv', cargo: 'Estagiária' },
 ];

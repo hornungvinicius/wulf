@@ -121,29 +121,14 @@ mm.add({ ok: '(prefers-reduced-motion: no-preference)', largo: '(min-width: 1101
   const st = ScrollTrigger.create({ trigger: fita, start: 'top bottom', end: 'bottom top', onUpdate: (s) => (vel = s.getVelocity()), onToggle: (s) => (s.isActive ? gsap.ticker.add(gira) : gsap.ticker.remove(gira)) });
   if (st.isActive) gsap.ticker.add(gira);
 
-  // o sol percorre a meia-lua e passa por cada hora; as quatro ficam sempre visíveis
-  const horas = $$('[data-hora]'), cols = $$('[data-col]'), dp = $('[data-dia-p]'), astro = $('[data-astro]'), lua = astro.parentElement;
-  const cor = ['#FBE3AE', '#C5E8E0', '#A3D8CC', '#8CC3BE'], sol = { a: 166 }, em = [166, 124, 56, 14];
+  // o sol cruza a meia-lua e vira lua enquanto a seção passa; sem prender a tela
+  const dp = $('[data-dia-p]'), astro = $('[data-astro]'), lua = astro.parentElement, sol = { a: 166 };
   const poe = () => { const r = lua.offsetWidth / 2, g = (sol.a * Math.PI) / 180; gsap.set(astro, { x: Math.cos(g) * r, y: -Math.sin(g) * r }); };
   dp.classList.add('anima'); poe();
-  // prende a tela quando a seção cabe; no celular ela pode ser mais alta: prende pelo rodapé se as quatro horas continuarem na tela
-  const sobra = dp.scrollHeight - innerHeight, cabe = sobra <= 2;
-  const prende = cabe || (!largo && horas[0].getBoundingClientRect().top - dp.getBoundingClientRect().top - sobra >= -10);
-  const tl = gsap.timeline({ defaults: { duration: 0.8, ease: 'power1.inOut' }, scrollTrigger: { trigger: dp, scrub: macio(0.6), invalidateOnRefresh: true, onRefresh: poe, ...(prende ? { start: cabe ? 'top top' : 'bottom bottom', end: largo ? '+=170%' : '+=320%', pin: true, anticipatePin: 1 } : { trigger: lua, start: 'top 95%', end: 'bottom 35%' }) } });
-  gsap.set(horas.map((h) => h.firstElementChild), { transformOrigin: (i) => (largo ? (i < 2 ? '100% 100%' : '0% 100%') : '50% 100%') });
-  gsap.set(horas[0].firstElementChild, { scale: 1.28 });
-  tl.to({}, { duration: 0.25 });
-  for (let i = 1; i < 4; i++) {
-    const t = `h${i}`;
-    tl.addLabel(t)
-      .to(sol, { a: em[i], onUpdate: poe }, t)
-      .to(dp, { backgroundColor: cor[i] }, t)
-      .to(cols, { yPercent: -25 * i, stagger: 0.06, duration: 0.6 }, `${t}+=0.15`)
-      .to(horas[i - 1].firstElementChild, { scale: 1, duration: 0.4 }, t)
-      .to(horas[i].firstElementChild, { scale: 1.28, duration: 0.4 }, `${t}+=0.4`)
-      .to({}, { duration: 0.35 });
-    if (i === 2) tl.to(astro, { backgroundColor: '#FFFFFF' }, t);
-  }
+  gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: dp, start: 'top 55%', end: 'bottom 70%', scrub: macio(0.6), onRefresh: poe } })
+    .to(sol, { a: 14, duration: 1, onUpdate: poe }, 0)
+    .to(dp, { keyframes: { backgroundColor: ['#FBE3AE', '#C5E8E0', '#A3D8CC'] }, duration: 1 }, 0)
+    .to(astro, { backgroundColor: '#FFFFFF', duration: 0.25 }, 0.5);
   // respiração de quem está dormindo
   const sono = gsap.to('[data-sono]', { scaleY: 1.022, duration: 2.1, ease: 'sine.inOut', repeat: -1, yoyo: true, paused: true });
   ScrollTrigger.create({ trigger: dp, start: 'top bottom', end: 'bottom top', onToggle: (s) => sono.paused(!s.isActive) });

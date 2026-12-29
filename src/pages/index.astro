@@ -6,15 +6,9 @@ import Botao from '../components/Botao.astro';
 import Chamada from '../components/Chamada.astro';
 import posts from '../data/posts.json';
 import Icone from '../components/Icone.astro';
-import { servicos, equipe, pacientes, zap, rt } from '../data/site.js';
+import { servicos, equipe, pacientes, zap, rt, tel, telHref } from '../data/site.js';
 const pilha = servicos.slice(0, 4);
 const area = Object.fromEntries(servicos.slice(4).map((s) => [s.nome, s]));
-const horas = [
-  ['07', 'Exames em jejum.', 'A coleta é feita cedo, no laboratório do próprio hospital.'],
-  ['14', 'Consultas, vacinas e retornos.', 'Atendimento com hora marcada pelo WhatsApp ou telefone.'],
-  ['21', 'Internação e pós-operatório.', 'A equipe permanece no hospital durante toda a noite.'],
-  ['03', 'Emergência com veterinário presente.', 'Ligue antes de vir para a equipe se preparar.'],
-];
 const clinica = [
   ['recepcao-2', 'Recepção', '50% 60%'], ['consultorio-1', 'Consultório'], ['exames-ultrassom', 'Exames de imagem', '50% 60%'],
   ['fachada', 'Fachada', '50% 40%'], ['consultorio-3', 'Consultório'], ['internacao', 'Internação', '50% 55%'],
@@ -51,18 +45,27 @@ const dataBR = (d) => new Date(d + 'T12:00').toLocaleDateString('pt-BR', { day: 
     ))}
   </section>
 
-  <section class="dia" data-dia aria-labelledby="dia-t">
+  <section class="dia" aria-labelledby="dia-t">
     <div class="dia-p" data-dia-p>
-      <h2 id="dia-t" class="t1">Aqui o dia tem{' '}<br />24&nbsp;horas mesmo.</h2>
-      <ol class="horas">
-        {horas.map(([h, a, b], i) => <li style={`--a:${[166, 124, 56, 14][i]}`} data-hora><b>{h}h</b><p><strong>{a}</strong> {b}</p></li>)}
-      </ol>
+      <h2 id="dia-t" class="t1"><span class="nq">Aberto de dia,</span> <span class="nq">de noite</span>{' '}<br /><span class="nq">e de madrugada.</span></h2>
+      <div class="modos">
+        <div class="modo">
+          <h3>A qualquer hora</h3>
+          <ul><li>Urgência e emergência</li><li>Internação</li></ul>
+          <p>Não precisa marcar. Ligue antes de sair, para a equipe se preparar.</p>
+          <a class="lk" href={telHref}>Ligar {tel}</a>
+        </div>
+        <div class="modo">
+          <h3>Com hora marcada</h3>
+          <ul><li>Consulta de rotina</li><li>Vacinas</li><li>Exames de imagem</li></ul>
+          <p>Combine o horário com a equipe.</p>
+          <a class="lk" href={zap('Oi! Quero marcar um horário.')} target="_blank" rel="noopener">Marcar pelo WhatsApp</a>
+        </div>
+      </div>
       <div class="lua">
         <span class="astro" data-astro aria-hidden="true"></span>
-        <div class="digitos" aria-hidden="true">
-          <span class="col"><span data-col>{horas.map(([h]) => <i>{h[0]}</i>)}</span></span><span class="col"><span data-col>{horas.map(([h]) => <i>{h[1]}</i>)}</span></span><span class="agah">h</span>
-        </div>
-        <img class="sono" src="/img/dormindo.webp" srcset="/img/dormindo-p.webp 780w, /img/dormindo.webp 1500w" sizes="(max-width: 760px) 80vw, 46vw" alt="Cachorro caramelo e gato preto e branco dormindo encostados" width="1500" height="416" loading="lazy" data-sono />
+        <p class="digitos"><span class="so-leitor">24 horas</span><span aria-hidden="true">24<i>h</i></span></p>
+        <img class="sono" src="/img/dormindo.webp" srcset="/img/dormindo-p.webp 780w, /img/dormindo.webp 1500w" sizes="(max-width: 760px) 80vw, 42vw" alt="Cachorro caramelo e gato preto e branco dormindo encostados" width="1500" height="416" loading="lazy" data-sono />
       </div>
     </div>
   </section>
@@ -96,7 +99,7 @@ const dataBR = (d) => new Date(d + 'T12:00').toLocaleDateString('pt-BR', { day: 
 
   <section class="canto" data-canto>
     <h2 class="t1 miolo centro">Na internação,<br />cada um no seu&nbsp;canto.</h2>
-    <p class="apoio centro">Cães e gatos ficam em ambientes separados, o que ajuda a reduzir o estresse durante a internação.</p>
+    <p class="apoio centro">Cães e gatos ficam em ambientes separados, o que ajuda a reduzir o estresse. Para as visitas, há uma sala exclusiva.</p>
     <div class="canto-g">
       <div class="lado l-cao" data-lado="cao"><div class="sobe"><img src="/img/beagle.webp" alt="Filhote de beagle com as patas apoiadas sobre a palavra cães" width="760" height="959" loading="lazy" /><div class="muro"><img class="som" src="/img/beagle.webp" alt="" width="760" height="959" loading="lazy" /><span>cães</span></div></div></div>
       <div class="lado l-gato" data-lado="gato"><div class="sobe"><img src="/img/tigrado.webp" alt="Gato cinza tigrado com as patas apoiadas sobre a palavra gatos" width="760" height="1046" loading="lazy" /><div class="muro"><img class="som" src="/img/tigrado.webp" alt="" width="760" height="1046" loading="lazy" /><span>gatos</span></div></div></div>

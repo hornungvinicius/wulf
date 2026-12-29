@@ -63,7 +63,7 @@ const ficha = { '@context': 'https://schema.org', '@type': 'VeterinaryCare', nam
           <a href={telHref}>{tel}</a><br /><a href={`mailto:${email}`}>{email}</a><br />Aberto 24 horas, todos os dias
         </address>
         <nav aria-label="Serviços">{servicos.slice(0, 4).map((s) => <a href={`/servicos/${s.slug}`}>{s.nome}</a>)}<a href="/servicos">Todos os serviços</a></nav>
-        <nav aria-label="Rodapé">{nav.slice(1).map(([n, h]) => <a href={h}>{n}</a>)}<a href="/contato#estagio">Estágio</a><a href={meusPets} target="_blank" rel="noopener">Meus pets</a></nav>
+        <nav aria-label="Rodapé">{nav.slice(1).map(([n, h]) => <a href={h}>{n}</a>)}<a href="/contato#trabalhe-conosco">Trabalhe conosco</a><a href={meusPets} target="_blank" rel="noopener">Meus pets</a></nav>
         <div class="pe-s"><a href={instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icone nome="instagram" tam={22} /></a><a href={zap(msg)} target="_blank" rel="noopener" aria-label="WhatsApp"><Icone nome="whatsapp" tam={22} /></a><a href={mapa} target="_blank" rel="noopener" aria-label="Ver no mapa"><Icone nome="map-pin" tam={22} /></a></div>
       </div>
       <div class="miolo pe-f">
